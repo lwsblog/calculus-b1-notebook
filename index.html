@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-resolved-scheme="light" data-seed="mint" data-motion="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高数 B(1) 300题速通 · MD3 跨端学习笔记本</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="if(window.CalcAppRenderMath)window.CalcAppRenderMath();"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-only" id="menuToggle" aria-label="打开单元导航">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a href="#" class="brand" id="brandHome">
+          <span class="brand-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+          </span>
+          <span>高数 B(1) 300题笔记本</span>
+        </a>
+      </div>
+
+      <nav class="mode-tabs" id="modeTabs" aria-label="学习模式切换">
+        <div class="liquid-pill-indicator" aria-hidden="true"></div>
+        <button class="mode-tab active" data-mode="units">10单元 · 300题</button>
+        <button class="mode-tab" data-mode="ppt30">课堂30题</button>
+        <button class="mode-tab" data-mode="formulas">口袋公式</button>
+        <button class="mode-tab" data-mode="mistakes">错题本 <span class="tab-count" id="mistakeCountBadge">0</span></button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="wavy-progress-wrap" title="全库总掌握进度">
+          <svg id="wavyProgressSvg" width="120" height="16" viewBox="0 0 220 16" aria-hidden="true"></svg>
+          <span id="globalProgressText" class="tabular">0 / 330</span>
+        </div>
+
+        <button class="pill-action-btn" id="openScratchBtn" title="打开平板演草纸">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>演草纸</span>
+        </button>
+
+        <button class="pill-action-btn" id="openSyncBtn" title="跨端身份码同步">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span id="syncStatusLabel">跨端同步</span>
+        </button>
+
+        <div class="seed-picker" aria-label="切换主题色">
+          <button class="seed-dot" data-seed="mint" title="薄荷绿" style="background:#146c2e;"></button>
+          <button class="seed-dot" data-seed="cobalt" title="学院蓝" style="background:#1b56c6;"></button>
+          <button class="seed-dot" data-seed="terracotta" title="暖陶土" style="background:#9c4314;"></button>
+          <button class="seed-dot" data-seed="violet" title="紫罗兰" style="background:#6750a4;"></button>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" aria-label="切换深浅色模式" title="切换护眼浅色/深色模式">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar" aria-label="单元导航">
+        <div class="sidebar-header">
+          <h2 id="sidebarTitle">10 个核心单元</h2>
+          <button class="icon-btn mobile-only" id="closeSidebar" aria-label="关闭菜单">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="sidebar-filter" id="sidebarFilterWrap">
+          <button class="filter-chip active" data-filter="all">全部</button>
+          <button class="filter-chip" data-filter="weak">有薄弱点</button>
+          <button class="filter-chip" data-filter="todo">未完成</button>
+        </div>
+        <ul class="nav-list" id="sidebarList"></ul>
+      </aside>
+
+      <main class="main-content" id="mainContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Tablet Canvas Scratchpad Drawer -->
+  <aside class="scratch-drawer" id="scratchDrawer" aria-label="平板演草纸">
+    <div class="scratch-header">
+      <strong>平板演草纸（支持手指 / Apple Pencil / 鼠标）</strong>
+      <div class="scratch-tools">
+        <button class="chip-btn active" id="scratchPenBtn">画笔</button>
+        <button class="chip-btn" id="scratchEraserBtn">橡皮</button>
+        <button class="pen-color-dot" data-pen-color="#146c2e" style="background:#146c2e;" title="绿笔"></button>
+        <button class="pen-color-dot" data-pen-color="#1b56c6" style="background:#1b56c6;" title="蓝笔"></button>
+        <button class="pen-color-dot" data-pen-color="#be123c" style="background:#be123c;" title="红笔"></button>
+        <button class="chip-btn" id="scratchClearBtn">清屏</button>
+        <button class="icon-btn" id="closeScratchBtn" aria-label="关闭演草纸">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scratch-canvas-wrap">
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+  </aside>
+
+  <!-- Cross-Device Identity Code Sync Dialog -->
+  <dialog class="md3-dialog" id="syncDialog">
+    <div class="dialog-head">
+      <h2>跨端进度同步（身份码）</h2>
+      <button class="icon-btn" id="closeSyncBtn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="sync-block">
+        <h3>方式一：云端身份码自动同步（GitHub Gist）</h3>
+        <p class="muted-text">在电脑和平板输入相同的「身份码（Gist ID）」与 Token，即可一键上传/拉取做题进度、评估报告和个人笔记。</p>
+        <label class="field-label">身份码（Gist ID，首次上传留空自动生成）
+          <input type="text" id="gistIdInput" class="md3-input" placeholder="例如：a1b2c3d4e5f6..." />
+        </label>
+        <label class="field-label">GitHub Token（只需勾选 gist 权限）
+          <input type="password" id="gistTokenInput" class="md3-input" placeholder="ghp_..." />
+        </label>
+        <div class="btn-row">
+          <button class="md3-btn tonal" id="gistPullBtn">从云端拉取进度</button>
+          <button class="md3-btn filled" id="gistPushBtn">上传当前进度到云端</button>
+        </div>
+      </div>
+
+      <hr class="dialog-divider" />
+
+      <div class="sync-block">
+        <h3>方式二：免账号离线进度码（复制发微信即可）</h3>
+        <p class="muted-text">无需任何账号，点击生成一串加密进度码，粘贴到另一台设备即可 100% 恢复全部数据。</p>
+        <textarea id="offlineCodeBox" class="md3-textarea" rows="3" placeholder="点击下方「生成同步码」或在此粘贴 CALC2-... 同步码"></textarea>
+        <div class="btn-row">
+          <button class="md3-btn tonal" id="genOfflineBtn">生成并复制同步码</button>
+          <button class="md3-btn filled" id="importOfflineBtn">导入并恢复进度</button>
+        </div>
+      </div>
+
+      <div id="syncFeedback" class="sync-feedback" role="status"></div>
+    </div>
+  </dialog>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <script src="js/md3-motion.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/scratchpad.js"></script>
+  <script src="js/data-formulas.js"></script>
+  <script src="js/data-units-1-3.js"></script>
+  <script src="js/data-units-4-6.js"></script>
+  <script src="js/data-units-7-10.js"></script>
+  <script src="js/data-ppt30.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
