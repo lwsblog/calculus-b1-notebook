@@ -218,18 +218,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--md-sys-color-surface-container-high);
   border-radius: var(--md3-radius-pill);
   overflow-x: auto;
+  touch-action: pan-y;
 }
 .liquid-pill-indicator {
   position: absolute;
-  top: 4px;
+  top: 0;
   left: 0;
-  height: calc(100% - 8px);
   border-radius: var(--md3-radius-pill);
   background: var(--md-sys-color-primary-container);
-  transition:
-    transform var(--md3-fast-spatial-duration) var(--md3-fast-spatial-easing),
-    width var(--md3-default-spatial-duration) var(--md3-default-spatial-easing);
   pointer-events: none;
+  will-change: transform, width;
   z-index: 0;
 }
 .mode-tab {
