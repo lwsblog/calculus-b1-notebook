@@ -84,8 +84,8 @@
 
   <!-- Tablet Canvas Scratchpad Drawer -->
   <aside class="scratch-drawer" id="scratchDrawer" aria-label="平板演草纸">
-    <div class="scratch-header">
-      <strong>平板演草纸（支持手指 / Apple Pencil / 鼠标）</strong>
+    <div class="scratch-header" id="scratchDragHandle" title="按住此处可自由拖动演草纸">
+      <strong>平板演草纸（可拖动 / 缩放）</strong>
       <div class="scratch-tools">
         <button class="chip-btn active" id="scratchPenBtn">画笔</button>
         <button class="chip-btn" id="scratchEraserBtn">橡皮</button>
@@ -93,6 +93,7 @@
         <button class="pen-color-dot" data-pen-color="#1b56c6" style="background:#1b56c6;" title="蓝笔"></button>
         <button class="pen-color-dot" data-pen-color="#be123c" style="background:#be123c;" title="红笔"></button>
         <button class="chip-btn" id="scratchClearBtn">清屏</button>
+        <button class="chip-btn" id="scratchMaxBtn" title="最大化/还原">全屏</button>
         <button class="icon-btn" id="closeScratchBtn" aria-label="关闭演草纸">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
@@ -100,6 +101,7 @@
     </div>
     <div class="scratch-canvas-wrap">
       <canvas id="scratchCanvas"></canvas>
+      <div class="scratch-resize-handle" id="scratchResizeHandle" title="拖动调整大小" aria-label="调整演草纸大小"></div>
     </div>
   </aside>
 
