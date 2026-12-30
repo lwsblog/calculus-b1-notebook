@@ -566,6 +566,10 @@
     }
 
     bindMainEvents();
+    mainContent.querySelectorAll(".md3-card, .lesson-card, .problem-card, .formula-card").forEach((el) => {
+      el.setAttribute("data-md3-enter", "");
+    });
+    window.MD3Motion?.animateStaggeredEntrance(mainContent);
     renderMath();
   }
 
