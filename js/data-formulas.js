@@ -31,14 +31,16 @@ window.FORMULA_SECTIONS = [
     ]
   },
   {
-    title: "4. 定积分性质、变上限与几何应用",
+    title: "4. 平面图形面积、旋转体体积与弧长",
     items: [
-      "对称性：在 $[-a,a]$ 上，奇函数积分为 $0$，偶函数为 $2\\int_0^a f(x)dx$",
-      "变上限求导：$\\left(\\int_{\\alpha(x)}^{\\beta(x)} f(t)dt\\right)' = f(\\beta(x))\\beta'(x) - f(\\alpha(x))\\alpha'(x)$",
-      "平面图形面积：$S = \\int_a^b |f(x)-g(x)|dx$（上减下）",
-      "绕 $x$ 轴旋转体体积：$V_x = \\pi\\int_a^b y^2 dx$",
-      "绕 $y$ 轴旋转体体积：$V_y = \\pi\\int_c^d x^2 dy$ 或 $2\\pi\\int_a^b x|y|dx$",
-      "弧长公式：$s = \\int_a^b \\sqrt{1+(y')^2}\\,dx$；曲率：$K = \\frac{|y''|}{(1+y'^2)^{3/2}}$"
+      "<strong>面积（直角坐标）</strong>：上下型 $S = \\int_a^b [f(x)-g(x)]\\,dx$（上减下）；左右型 $S = \\int_c^d [\\varphi(y)-\\psi(y)]\\,dy$（右减左）",
+      "<strong>面积（极坐标）</strong>：$S = \\frac{1}{2}\\int_\\alpha^\\beta r^2(\\theta)\\,d\\theta$",
+      "<strong>体积（绕 $x$ 轴）</strong>：$V_x = \\pi\\int_a^b [f^2(x)-g^2(x)]\\,dx$（圆盘法/切片法）",
+      "<strong>体积（绕 $y$ 轴）</strong>：柱壳法 $V_y = 2\\pi\\int_a^b x|f(x)-g(x)|\\,dx$；切片法 $V_y = \\pi\\int_c^d [\\varphi^2(y)-\\psi^2(y)]\\,dy$",
+      "<strong>弧长（直角坐标）</strong>：$s = \\int_a^b \\sqrt{1+(y')^2}\\,dx$",
+      "<strong>弧长（参数方程）</strong>：$s = \\int_\\alpha^\\beta \\sqrt{x'^2(t)+y'^2(t)}\\,dt$",
+      "<strong>弧长（极坐标）</strong>：$s = \\int_\\alpha^\\beta \\sqrt{r^2(\\theta)+r'^2(\\theta)}\\,d\\theta$",
+      "<strong>旋转曲面侧面积（绕 $x$ 轴）</strong>：$S_{\\text{侧}} = 2\\pi\\int_a^b |f(x)|\\sqrt{1+f'^2(x)}\\,dx$；曲率 $K = \\frac{|y''|}{(1+y'^2)^{3/2}}$"
     ]
   },
   {
@@ -49,6 +51,25 @@ window.FORMULA_SECTIONS = [
       "• 重根 $r_1 = r_2 = r$：$y = (C_1 + C_2 x)e^{rx}$",
       "• 共轭复根 $\\alpha \\pm i\\beta$：$y = e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$",
       "非齐次 $y''+py'+qy = P_m(x)e^{\\lambda x}$，特解设法：$y^* = x^k Q_m(x)e^{\\lambda x}$（$k$ 为 $\\lambda$ 作为特征根的重数：$0, 1, 2$）"
+    ]
+  },
+  {
+    title: "6. 必背特殊曲线方程与面积结论",
+    items: [
+      "<strong>圆</strong>：$x^2+y^2=a^2$（极坐标 $r=2a\\cos\\theta$ 面积为 $\\pi a^2$）",
+      "<strong>摆线</strong>：$x=a(t-\\sin t),\\ y=a(1-\\cos t)$（一拱 $0\\le t\\le 2\\pi$ 弧长 $8a$，面积 $3\\pi a^2$）",
+      "<strong>星形线</strong>：$x^{2/3}+y^{2/3}=a^{2/3}$（参数 $x=a\\cos^3 t,\\ y=a\\sin^3 t$，全长 $6a$）",
+      "<strong>心形线</strong>：$r=a(1+\\cos\\theta)$（全长 $8a$，面积 $\\frac{3}{2}\\pi a^2$）",
+      "<strong>双纽线</strong>：$r^2=a^2\\cos 2\\theta$（总面积 $a^2$）"
+    ]
+  },
+  {
+    title: "7. 考场几何应用助记口诀",
+    items: [
+      "<strong>面积</strong>：上下减、左右减，极坐标前面别忘 $\\frac{1}{2}$；",
+      "<strong>体积</strong>：绕 $x$ 轴 $\\pi y^2$，绕 $y$ 轴柱壳 $2\\pi x y$（或者反解用 $\\pi x^2 dy$）；",
+      "<strong>弧长</strong>：勾股微元开根号 $\\sqrt{(dx)^2+(dy)^2}$；",
+      "<strong>旋转曲面面积</strong>：周长乘弧长微元（$2\\pi y\\,ds$），注意和体积区分！"
     ]
   }
 ];

@@ -83,15 +83,26 @@ window.UNITS_PART3 = [
         pitfall: "多条曲线围成时一定要检查区间内有没有交叉，交叉了要分段用“上减下”！"
       },
       {
-        title: "考点 2：旋转体体积 & 弧长",
-        body: "① <strong>绕 $x$ 轴</strong>：$V_x = \\pi\\int_a^b [y_{\\text{外}}^2 - y_{\\text{内}}^2]\\,\\mathrm{d}x$；② <strong>绕 $y$ 轴</strong>：柱壳法 $V_y = 2\\pi\\int_a^b x|y_{\\text{上}}-y_{\\text{下}}|\\,\\mathrm{d}x$（几乎不用反解 $x$，超好用！）；③ <strong>弧长</strong>：$s = \\int_a^b\\sqrt{1+(y')^2}\\,\\mathrm{d}x$。",
+        title: "考点 2：旋转体体积 & 弧长 & 旋转曲面面积",
+        body: "① <strong>绕 $x$ 轴</strong>：$V_x = \\pi\\int_a^b [y_{\\text{外}}^2 - y_{\\text{内}}^2]\\,\\mathrm{d}x$；② <strong>绕 $y$ 轴</strong>：柱壳法 $V_y = 2\\pi\\int_a^b x|y_{\\text{上}}-y_{\\text{下}}|\\,\\mathrm{d}x$；③ <strong>弧长</strong>：直角 $s=\\int_a^b\\sqrt{1+y'^2}\\,\\mathrm{d}x$，参数 $s=\\int_\\alpha^\\beta\\sqrt{x'^2+y'^2}\\,\\mathrm{d}t$，极坐标 $s=\\int_\\alpha^\\beta\\sqrt{r^2+r'^2}\\,\\mathrm{d}\\theta$；④ <strong>旋转曲面侧面积</strong>：$S_{\\text{侧}}=2\\pi\\int_a^b |f(x)|\\sqrt{1+f'^2(x)}\\,\\mathrm{d}x$。",
         examples: [
           {
             stem: "【例2】$y=2x^2,\\ x=2,\\ y=0$ 围成图形绕 $y$ 轴旋转体积（24-25 A卷）",
             steps: "柱壳法：$V_y = 2\\pi\\int_0^2 x\\cdot (2x^2)\\,\\mathrm{d}x = \\pi x^4\\Big|_0^2 = 16\\pi$。"
           }
         ],
-        pitfall: "绕 $x$ 轴旋转体体积公式前面是 $\\pi$ 且被积函数要<strong>平方</strong>；弧长公式里面是 $1+(y')^2$，别忘了开根号！"
+        pitfall: "绕 $x$ 轴体积公式是 $\\pi\\int y^2 dx$，旋转曲面侧面积是 $2\\pi\\int |y|\\sqrt{1+y'^2}dx$（周长乘弧长），千万别混！"
+      },
+      {
+        title: "考点 3：极坐标面积 & 必背特殊曲线 & 助记口诀",
+        body: "• <strong>极坐标面积</strong>：$S = \\frac{1}{2}\\int_\\alpha^\\beta r^2(\\theta)\\,\\mathrm{d}\\theta$。<br>• <strong>必背特殊曲线</strong>：摆线 $x=a(t-\\sin t),y=a(1-\\cos t)$（一拱弧长 $8a$）；星形线 $x=a\\cos^3 t,y=a\\sin^3 t$（全长 $6a$）；心形线 $r=a(1+\\cos\\theta)$（面积 $\\frac{3}{2}\\pi a^2$）；双纽线 $r^2=a^2\\cos 2\\theta$（面积 $a^2$）；圆 $r=2a\\cos\\theta$（面积 $\\pi a^2$）。",
+        examples: [
+          {
+            stem: "【例3】求心形线 $r=a(1+\\cos\\theta)$ 所围成的面积",
+            steps: "由对称性 $S = 2\\cdot\\frac{1}{2}\\int_0^\\pi a^2(1+\\cos\\theta)^2\\,\\mathrm{d}\\theta = a^2\\int_0^\\pi(1+2\\cos\\theta+\\frac{1+\\cos 2\\theta}{2})\\,\\mathrm{d}\\theta = \\frac{3}{2}\\pi a^2$。"
+          }
+        ],
+        pitfall: "口诀：面积上下/左右减，极坐标前面有 $\\frac{1}{2}$；绕 $x$ 轴 $\\pi y^2$，绕 $y$ 轴 $2\\pi x y$；弧长勾股开根号；侧面积周长乘弧长！"
       }
     ],
     assessment: [
